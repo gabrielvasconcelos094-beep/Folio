@@ -1,0 +1,14 @@
+.gradle/
+build/
+/app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.kotlin/
+# Assinatura: NUNCA versionar chaves ou senhas
+signing/
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ramo botânico do Folio: caule, folhas em sálvia e um fruto em terracota. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M52,80 C52,64 54,47 61,31"
+        android:strokeWidth="3.2"
+        android:strokeColor="@color/icon_ink"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#8A9A7E"
+        android:pathData="M52.5,67 C43,65.5 37,59 36,50.5 C45,51.5 51,57.5 52.5,67 Z" />
+    <path
+        android:fillColor="#8A9A7E"
+        android:pathData="M54.5,55 C62.5,51 68.5,44 69.5,35.5 C61,37.5 56,44.5 54.5,55 Z" />
+    <path
+        android:fillColor="#9EAD92"
+        android:pathData="M56.5,44.5 C49.5,41 45.5,35 45.5,28 C52.5,31 56.5,36 56.5,44.5 Z" />
+    <path
+        android:fillColor="#9EAD92"
+        android:pathData="M61,31.5 C60.5,25.5 63,20.5 67.5,17.5 C68.5,23.5 66,28.5 61,31.5 Z" />
+    <path
+        android:fillColor="@color/icon_accent"
+        android:pathData="M41,75 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>

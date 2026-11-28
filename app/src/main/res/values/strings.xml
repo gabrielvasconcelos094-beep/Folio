@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Folio</string>
+    <string name="share_label">Salvar no Folio</string>
+    <string name="widget_label">Folio · Acesso rápido</string>
+    <string name="widget_description">Seus textos estrelados, prontos para copiar com um toque.</string>
+    <string name="shortcut_new_note">Nova nota</string>
+    <string name="shortcut_new_note_long">Criar nova nota</string>
+    <string name="shortcut_new_temp">Nova temporária</string>
+    <string name="shortcut_new_temp_long">Criar nota temporária</string>
+    <string name="shortcut_search">Pesquisar</string>
+    <string name="shortcut_search_long">Pesquisar no Folio</string>
+</resources>
