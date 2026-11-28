@@ -43,8 +43,8 @@ fun NoteCard(
     selecting: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
-    expiryLabel: String? = null,
     modifier: Modifier = Modifier,
+    expiryLabel: String? = null,
 ) {
     val colors = FolioTheme.colors
     val stripe = Swatches.colorOrNull(note.colorKey)

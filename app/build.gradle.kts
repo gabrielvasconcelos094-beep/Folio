@@ -73,7 +73,13 @@ android {
         // a geração do APK depois que o relatório já foi revisado.
         checkReleaseBuilds = false
         warningsAsErrors = false
-        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "ObsoleteLintCustomCheck")
+        disable += setOf(
+            "GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "ObsoleteLintCustomCheck",
+            // Falso positivo: o lint sugere unificar mipmap-anydpi-v26 em mipmap-anydpi já que
+            // minSdk é 26, mas o AAPT exige o qualificador -v26 para XML <adaptive-icon>
+            // independentemente do minSdk do módulo (testado: sem ele, o build falha).
+            "ObsoleteSdkInt",
+        )
     }
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "/META-INF/LICENSE*")

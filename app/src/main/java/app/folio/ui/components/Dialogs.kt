@@ -60,8 +60,8 @@ fun ConfirmDialog(
 fun ColorSwatchRow(
     selected: String?,
     onSelect: (String?) -> Unit,
-    allowNone: Boolean = true,
     modifier: Modifier = Modifier,
+    allowNone: Boolean = true,
 ) {
     FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         if (allowNone) {
