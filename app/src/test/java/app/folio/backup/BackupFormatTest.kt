@@ -13,7 +13,7 @@ class BackupFormatTest {
 
     @Test
     fun `sanitize deduplicates folders by id`() {
-        val dup = BackupFolder(id = "f1", name = "Pasta")
+        val dup = testFolder(id = "f1", name = "Pasta")
         val raw = BackupData(folders = listOf(dup, dup.copy(name = "Pasta duplicada")))
         val (clean, warnings) = sanitizeBackupData(raw)
         assertThat(clean.folders).hasSize(1)
@@ -23,7 +23,7 @@ class BackupFormatTest {
     @Test
     fun `sanitize drops blocks referencing missing notes`() {
         val raw = BackupData(
-            notes = listOf(BackupNote(id = "n1")),
+            notes = listOf(testNote(id = "n1")),
             blocks = listOf(
                 BackupBlock(id = "b1", noteId = "n1", position = 0, type = "paragraph"),
                 BackupBlock(id = "b2", noteId = "nota-inexistente", position = 0, type = "paragraph"),
@@ -37,8 +37,8 @@ class BackupFormatTest {
     @Test
     fun `sanitize clears folder reference for temporary notes`() {
         val raw = BackupData(
-            folders = listOf(BackupFolder(id = "f1", name = "Pasta")),
-            notes = listOf(BackupNote(id = "n1", folderId = "f1", kind = NoteKind.TEMPORARY.key)),
+            folders = listOf(testFolder(id = "f1", name = "Pasta")),
+            notes = listOf(testNote(id = "n1", folderId = "f1", kind = NoteKind.TEMPORARY.key)),
         )
         val (clean, _) = sanitizeBackupData(raw)
         assertThat(clean.notes.first().folderId).isNull()
@@ -46,7 +46,7 @@ class BackupFormatTest {
 
     @Test
     fun `sanitize routes notes with dangling folder reference to unfiled`() {
-        val raw = BackupData(notes = listOf(BackupNote(id = "n1", folderId = "pasta-que-nao-existe")))
+        val raw = BackupData(notes = listOf(testNote(id = "n1", folderId = "pasta-que-nao-existe")))
         val (clean, warnings) = sanitizeBackupData(raw)
         assertThat(clean.notes.first().folderId).isNull()
         assertThat(warnings.any { it.contains("pasta") }).isTrue()
@@ -62,8 +62,8 @@ class BackupFormatTest {
 
     @Test
     fun `sanitize breaks folder cycles`() {
-        val a = BackupFolder(id = "a", name = "a", parentId = "b")
-        val b = BackupFolder(id = "b", name = "b", parentId = "a")
+        val a = testFolder(id = "a", name = "a", parentId = "b")
+        val b = testFolder(id = "b", name = "b", parentId = "a")
         val raw = BackupData(folders = listOf(a, b))
         val (clean, _) = sanitizeBackupData(raw)
         val byId = clean.folders.associateBy { it.id }
@@ -87,8 +87,8 @@ class BackupFormatTest {
     }
 }
 
-private fun BackupFolder(id: String, name: String, parentId: String? = null) =
-    app.folio.backup.BackupFolder(id = id, name = name, parentId = parentId)
+private fun testFolder(id: String, name: String, parentId: String? = null): BackupFolder =
+    BackupFolder(id = id, name = name, parentId = parentId)
 
-private fun BackupNote(id: String, folderId: String? = null, kind: String = NoteKind.PERMANENT.key) =
-    app.folio.backup.BackupNote(id = id, folderId = folderId, kind = kind)
+private fun testNote(id: String, folderId: String? = null, kind: String = NoteKind.PERMANENT.key): BackupNote =
+    BackupNote(id = id, folderId = folderId, kind = kind)

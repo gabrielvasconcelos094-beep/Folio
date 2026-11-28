@@ -14,6 +14,7 @@ import app.folio.model.BlockType
 import app.folio.model.NoteKind
 import app.folio.model.TrashReason
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -382,5 +383,4 @@ class RepositoryIntegrationTest {
 }
 
 /** Lê o primeiro valor emitido por um Flow de forma síncrona em teste (StateFlow-like usage). */
-private suspend fun <T> kotlinx.coroutines.flow.Flow<T>.firstValue(): T =
-    kotlinx.coroutines.flow.first(this)
+private suspend fun <T> kotlinx.coroutines.flow.Flow<T>.firstValue(): T = first()
