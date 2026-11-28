@@ -11,6 +11,14 @@
 5. Abra o Folio. Nenhuma permissão de internet, conta ou localização é
    solicitada.
 
+## Se o app não abrir
+
+Instale `dist/Folio-debug.apk` no lugar (desinstale o outro antes, se o Android
+reclamar). É o mesmo app, sem a otimização R8 do build de release: maior (23 MB) e
+um pouco mais lento, mas imune a erros que só aparecem na versão otimizada. Se ele
+abrir e o `Folio.apk` não, o problema está na otimização de release; se nenhum dos
+dois abrir, é outro erro.
+
 ## Requisitos
 
 - Android 8.0 (API 26) ou mais recente.

@@ -14,5 +14,13 @@
 -keepclassmembers enum app.folio.** { *; }
 -keep enum app.folio.** { *; }
 
+# Classes instanciadas por reflexão por bibliotecas (o R8 não enxerga essas chamadas):
+# - Glance cria o ActionCallback do widget pelo nome da classe;
+# - WorkManager cria o Worker pelo nome da classe com (Context, WorkerParameters).
+-keep class * extends androidx.glance.appwidget.action.ActionCallback { <init>(); }
+-keep class * extends androidx.work.ListenableWorker {
+    <init>(android.content.Context, androidx.work.WorkerParameters);
+}
+
 # Rotas de navegação tipadas (Navigation Compose + kotlinx.serialization).
 -keep,includedescriptorclasses class app.folio.ui.navigation.** { *; }

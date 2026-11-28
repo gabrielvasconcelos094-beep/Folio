@@ -12,7 +12,8 @@ apenas afirmados).
 
 ## 2. Testes
 
-`./gradlew :app:testDebugUnitTest` — **91 de 91 testes passaram, 0 falhas**.
+`./gradlew :app:testDebugUnitTest` — **93 de 93 testes passaram, 0 falhas** (91 da
+lógica pura + 2 que protegem a fábrica de ViewModels).
 
 Os testes de integração com Room real via Robolectric
 (`RobolectricSmokeTest`, `RepositoryIntegrationTest`) não puderam ser
@@ -37,10 +38,32 @@ revertida e o aviso (`ObsoleteSdkInt`) documentado e silenciado no
 
 ## 4. APK
 
+> **Correção após a primeira entrega:** o primeiro `Folio.apk` (1,7 MB) fechava ao
+> abrir. A fábrica de ViewModels criava cada ViewModel por reflexão
+> (`getConstructor(AppContainer)`); no build de release o R8 não enxerga chamadas por
+> reflexão, considerou os ViewModels (e toda a lógica de tela que dependia deles)
+> código morto e os removeu. A primeira tela pedia o `SettingsViewModel`, cujo
+> construtor não existia mais, e o app fechava. O tamanho anormalmente pequeno do APK
+> era um sintoma disso.
+>
+> Correção: a fábrica agora chama cada construtor diretamente, sem reflexão. Verificado
+> no bytecode do APK de release (`dexdump`): os 10 ViewModels têm construtor e são
+> instanciados por `invoke-direct` na fábrica. Um teste novo
+> (`ViewModelFactoryRegistrationTest`) falha se um ViewModel novo não for registrado
+> na fábrica ou se ela voltar a usar reflexão. Também foram adicionadas regras de
+> ProGuard para as duas classes que bibliotecas instanciam por reflexão (o callback
+> do widget, via Glance, e o worker de manutenção, via WorkManager).
+>
+> **Limite desta verificação:** o app não pôde ser aberto de fato neste ambiente (sem
+> emulador; e o Robolectric, que abriria a Activity em JVM, continua bloqueado pelo
+> limite de taxa do Maven Central). A correção foi confirmada no bytecode, não por
+> execução. `dist/Folio-debug.apk` é entregue como alternativa: ele não passa pelo R8,
+> então não pode ter esse tipo de erro específico de release.
+
 | | |
 |---|---|
-| Caminho | `dist/Folio.apk` |
-| Tamanho | ≈ 1,7 MB (build de release, minificado com R8) |
+| Caminho | `dist/Folio.apk` (principal) e `dist/Folio-debug.apk` (alternativa sem R8, 23 MB) |
+| Tamanho | ≈ 3,4 MB (build de release, minificado com R8) |
 | Pacote | `app.folio` |
 | Versão | `1.0.0` (versionCode 1) |
 | minSdk / targetSdk | 26 / 36 |
