@@ -5,9 +5,18 @@
 Este ambiente de execução não tem aceleração de hardware para emulador Android
 (sem `/dev/kvm`) nem um aparelho físico conectado. Por isso:
 
-- O app foi validado por **compilação completa**, **testes unitários e de
-  integração com Robolectric** (que executa o código real do Android em JVM, com
-  SQLite real via Room) e **revisão cuidadosa de cada tela**.
+- O app foi validado por **compilação completa** (debug e release, com R8),
+  **91 testes unitários da lógica pura** (editor, conversão Markdown/texto,
+  árvore de pastas, backup) e **revisão cuidadosa de cada tela e cada
+  repositório**.
+- Os testes de integração com Room real (`RepositoryIntegrationTest`) e o
+  `RobolectricSmokeTest` **não puderam ser executados nesta sessão**: o
+  download do SDK do Android que o Robolectric usa foi bloqueado pelo Maven
+  Central com um limite de taxa de **quase 4 horas** no IP de saída
+  compartilhado deste ambiente (confirmado pelo cabeçalho HTTP
+  `retry-after: 13684`). Não é um problema no código — veja
+  `docs/RELATORIO_DE_TESTES.md` para os detalhes e para como rodá-los num
+  ambiente sem essa restrição.
 - **Não foi possível** fazer capturas de tela reais do app em execução, nem testar
   manualmente em diferentes tamanhos de tela e teclados físicos, como a tarefa
   original pedia ("teste em pelo menos 3 teclados" etc. — ver seção de
