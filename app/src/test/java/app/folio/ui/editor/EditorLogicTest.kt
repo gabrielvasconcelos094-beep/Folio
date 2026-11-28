@@ -136,14 +136,20 @@ class EditorLogicTest {
 
     @Test
     fun `onValueChange detects backspace at start via sentinel removal`() {
-        val b = paragraph("texto")
-        val items = EditorLogic.items(listOf(b))
-        val withSentinel = items[0].value
+        // Dois blocos: o Backspace no início do segundo, com o cursor ali, deve se fundir
+        // com o primeiro — exercitando a detecção via sentinela dentro de onValueChange
+        // (e não backspaceAtStart diretamente, que já é testado em outro caso).
+        val first = paragraph("primeiro")
+        val second = paragraph("segundo")
+        val items = listOf(EditorLogic.item(first), EditorLogic.item(second, cursor = 0))
+        val withSentinel = items[1].value
         // Simula o teclado removendo o caractere anterior ao cursor (o sentinela) quando
         // o usuário aperta Backspace com o cursor na posição 0 visível.
         val afterBackspace = TextFieldValue(withSentinel.text.removePrefix(SENTINEL.toString()), TextRange(0))
-        val result = EditorLogic.onValueChange(items, 0, afterBackspace)
+        val result = EditorLogic.onValueChange(items, 1, afterBackspace)
         assertThat(result.structural).isTrue()
+        assertThat(result.items).hasSize(1)
+        assertThat(EditorLogic.contentOf(result.items[0].value)).isEqualTo("primeirosegundo")
     }
 
     @Test
@@ -158,10 +164,17 @@ class EditorLogicTest {
 
     @Test
     fun `markdown bullet shortcut converts paragraph to bullet with remaining text`() {
+        // O atalho só dispara quando o gatilho é digitado (não quando um texto maior é
+        // inserido de uma vez, como num colar) — por isso o teste digita em duas etapas,
+        // como um teclado real faria: primeiro o gatilho "- ", depois o resto do texto.
         val b = paragraph("")
         val items = EditorLogic.items(listOf(b))
-        val typed = valueAfterTyping("", 0, "- primeiro item")
-        val result = EditorLogic.onValueChange(items, 0, typed)
+        val afterTrigger = valueAfterTyping("", 0, "- ")
+        val afterShortcut = EditorLogic.onValueChange(items, 0, afterTrigger)
+        assertThat(afterShortcut.items[0].type).isEqualTo(BlockType.BULLET)
+
+        val afterText = valueAfterTyping(EditorLogic.contentOf(afterShortcut.items[0].value), 0, "primeiro item")
+        val result = EditorLogic.onValueChange(afterShortcut.items, 0, afterText)
         assertThat(result.items[0].type).isEqualTo(BlockType.BULLET)
         assertThat(EditorLogic.contentOf(result.items[0].value)).isEqualTo("primeiro item")
     }

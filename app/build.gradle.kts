@@ -124,7 +124,12 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.truth)
-    testImplementation(libs.robolectric)
+    testImplementation(libs.robolectric) {
+        // O suporte nativo a gráficos do Robolectric não é usado pelos testes deste
+        // projeto (nenhum deles renderiza Compose de fato) e seu artefato de runtime
+        // nativo é pesado; excluí-lo evita um download grande e opcional.
+        exclude(group = "org.robolectric", module = "nativeruntime-dist-compat")
+    }
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.kotlinx.coroutines.test)
